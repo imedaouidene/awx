@@ -916,7 +916,7 @@ class CopyAPIView(GenericAPIView):
         return ret
 
     @staticmethod
-    def copy_model_obj(old_parent, new_parent, model, obj, creater, copy_name='', create_kwargs=None):
+    def copy_model_obj(old_parent, new_parent, model, obj, creator, copy_name='', create_kwargs=None):
         fields_to_preserve = set(getattr(model, 'FIELDS_TO_PRESERVE_AT_COPY', []))
         fields_to_discard = set(getattr(model, 'FIELDS_TO_DISCARD_AT_COPY', []))
         m2m_to_preserve = {}
@@ -957,14 +957,14 @@ class CopyAPIView(GenericAPIView):
         # rather than share the template reference between nodes in disparate
         # workflows
         if isinstance(obj, WorkflowJobTemplateNode) and isinstance(getattr(obj, 'unified_job_template'), WorkflowApprovalTemplate):
-            new_approval_template, sub_objs = CopyAPIView.copy_model_obj(None, None, WorkflowApprovalTemplate, obj.unified_job_template, creater)
+            new_approval_template, sub_objs = CopyAPIView.copy_model_obj(None, None, WorkflowApprovalTemplate, obj.unified_job_template, creator)
             create_kwargs['unified_job_template'] = new_approval_template
 
         new_obj = model.objects.create(**create_kwargs)
         logger.debug('Deep copy: Created new object {}({})'.format(new_obj, model))
-        # Need to save separatedly because Djang-crum get_current_user would
+        # Need to save separately because Djang-crum get_current_user would
         # not work properly in non-request-response-cycle context.
-        new_obj.created_by = creater
+        new_obj.created_by = creator
         new_obj.save()
         from awx.main.signals import disable_activity_stream
 
@@ -982,7 +982,7 @@ class CopyAPIView(GenericAPIView):
         ret = {obj: new_obj}
         for o2m in o2m_to_preserve:
             for sub_obj in o2m_to_preserve[o2m].all():
-                ret.update(CopyAPIView.copy_model_obj(obj, new_obj, type(sub_obj), sub_obj, creater))
+                ret.update(CopyAPIView.copy_model_obj(obj, new_obj, type(sub_obj), sub_obj, creator))
         return ret
 
     def get(self, request, *args, **kwargs):

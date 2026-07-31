@@ -209,17 +209,17 @@ class LookupModule(LookupBase):
 
                 if 'on_the' in kwargs:
                     try:
-                        (occurance, weekday) = kwargs['on_the'].split(' ')
+                        (occurrence, weekday) = kwargs['on_the'].split(' ')
                     except Exception as e:
                         raise_from(AnsibleError('on_the parameter must be two words separated by a space'), e)
 
                     if weekday not in self.weekdays:
                         raise AnsibleError('Weekday portion of on_the parameter is not valid')
-                    if occurance not in self.set_positions:
+                    if occurrence not in self.set_positions:
                         raise AnsibleError('The first string of the on_the parameter is not valid')
 
                     rrule_kwargs['byweekday'] = self.weekdays[weekday]
-                    rrule_kwargs['bysetpos'] = self.set_positions[occurance]
+                    rrule_kwargs['bysetpos'] = self.set_positions[occurrence]
 
         my_rule = rrule.rrule(**rrule_kwargs)
 

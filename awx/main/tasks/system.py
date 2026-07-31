@@ -1123,7 +1123,7 @@ def deep_copy_model_obj(model_module, model_name, obj_pk, new_obj_pk, user_pk, p
     try:
         obj = model.objects.get(pk=obj_pk)
         new_obj = model.objects.get(pk=new_obj_pk)
-        creater = User.objects.get(pk=user_pk)
+        creator = User.objects.get(pk=user_pk)
     except ObjectDoesNotExist:
         logger.warning("Object or user no longer exists.")
         return
@@ -1159,11 +1159,11 @@ def deep_copy_model_obj(model_module, model_name, obj_pk, new_obj_pk, user_pk, p
                 sub_obj = sub_model.objects.get(pk=sub_obj_setup[2])
             except ObjectDoesNotExist:
                 continue
-            copy_mapping.update(CopyAPIView.copy_model_obj(obj, new_obj, sub_model, sub_obj, creater))
+            copy_mapping.update(CopyAPIView.copy_model_obj(obj, new_obj, sub_model, sub_obj, creator))
         _reconstruct_relationships(copy_mapping)
         if permission_check_func:
             permission_check_func = getattr(getattr(importlib.import_module(permission_check_func[0]), permission_check_func[1]), permission_check_func[2])
-            permission_check_func(creater, copy_mapping.values())
+            permission_check_func(creator, copy_mapping.values())
     if isinstance(new_obj, Inventory):
         update_inventory_computed_fields.delay(new_obj.id)
 

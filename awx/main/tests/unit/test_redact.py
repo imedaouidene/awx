@@ -32,7 +32,7 @@ TEST_URIS = [
 TEST_CLEARTEXT = []
 # Arguably, this is a regression test given the below data.
 # regression data https://trello.com/c/cdUELgVY/
-uri = URI(scheme="https", username="myusername", password="mypasswordwith%40", host="nonexistant.ansible.com/ansible.git/")
+uri = URI(scheme="https", username="myusername", password="mypasswordwith%40", host="nonexistent.ansible.com/ansible.git/")
 TEST_CLEARTEXT.append(
     {
         'uri': uri,
@@ -47,9 +47,9 @@ TEST_CLEARTEXT.append(
 
         TASK: [update project using git] **********************************************
         failed: [localhost] => {"cmd": "/usr/bin/git ls-remote https://%s:%s -h refs/heads/HEAD", "failed": true, "rc": 128}
-        stderr: fatal: unable to access '%s': Could not resolve host: nonexistant.ansible.com
+        stderr: fatal: unable to access '%s': Could not resolve host: nonexistent.ansible.com
 
-        msg: fatal: unable to access '%s': Could not resolve host: nonexistant.ansible.com
+        msg: fatal: unable to access '%s': Could not resolve host: nonexistent.ansible.com
 
         FATAL: all hosts have already failed -- aborting
 
