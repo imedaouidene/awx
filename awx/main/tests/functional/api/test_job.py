@@ -150,7 +150,7 @@ def test_summary_fields_recent_jobs(job_template, admin_user, get):
                 finished=timezone.make_aware(datetime.datetime(2017, 3, 21, 10, i)),
             )
         )
-    r = get(url=job_template.get_absolute_url(), user=admin_user, exepect=200)
+    r = get(url=job_template.get_absolute_url(), user=admin_user, expect=200)
     recent_jobs = r.data['summary_fields']['recent_jobs']
     assert len(recent_jobs) == 10
     assert recent_jobs == [{'id': job.id, 'status': 'failed', 'finished': job.finished, 'canceled_on': None, 'type': 'job'} for job in jobs[-10:][::-1]]
