@@ -149,7 +149,7 @@ class TestSubListCreateAttachDetachAPIView:
         view.unattach_by_id.assert_not_called()
 
 
-def test_attach_detatch_only(mocker):
+def test_attach_detach_only(mocker):
     mock_request = mocker.MagicMock()
     mock_request.data = {'name': 'name for my new model'}
     view = SubListAttachDetachAPIView()

@@ -88,7 +88,7 @@ def test_methodless_registration_with_matching_path_methodless_get(reg):
     assert reg.get('some_path') is One
 
 
-def test_methodless_registraion_with_nonmatching_path_methodless_get(reg):
+def test_methodless_registration_with_nonmatching_path_methodless_get(reg):
     reg.register('some_path', One)
     assert reg.get('nonexistent') is None
 

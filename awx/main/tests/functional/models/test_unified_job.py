@@ -138,7 +138,7 @@ class TestCreateUnifiedJob:
         assert second_job.limit == 'my_server'
         assert net_credential in second_job.credentials.all()
 
-    def test_job_relaunch_modifed_jt(self, jt_linked):
+    def test_job_relaunch_modified_jt(self, jt_linked):
         # Replace all credentials with a new one of same type
         new_creds = []
         for cred in jt_linked.credentials.all():

@@ -973,7 +973,7 @@ class ControllerAPIModule(ControllerModule):
             except KeyError as ke:
                 self.fail_json(msg="Unable to process create of item due to missing data {0}".format(ke))
         else:
-            # If we don't have an exisitng_item, we can try to create it
+            # If we don't have an existing_item, we can try to create it
 
             # We have to rely on item_type being passed in since we don't have an existing item that declares its type
             # We will pull the item_name out from the new_item, if it exists

@@ -458,7 +458,7 @@ class Inventory(CommonModelNameNotUnique, ResourceMixin, RelatedJobsMixin, OpaQu
         self.websocket_emit_status('pending_deletion')
         delete_inventory.delay(self.pk, user_id)
 
-    def _update_host_smart_inventory_memeberships(self):
+    def _update_host_smart_inventory_memberships(self):
         if self.kind == 'smart' and settings.AWX_REBUILD_SMART_MEMBERSHIP:
 
             def on_commit():
@@ -480,7 +480,7 @@ class Inventory(CommonModelNameNotUnique, ResourceMixin, RelatedJobsMixin, OpaQu
                 )
 
     def save(self, *args, **kwargs):
-        self._update_host_smart_inventory_memeberships()
+        self._update_host_smart_inventory_memberships()
         super(Inventory, self).save(*args, **kwargs)
         if self.kind == 'smart' and 'host_filter' in kwargs.get('update_fields', ['host_filter']) and connection.vendor != 'sqlite':
             # Minimal update of host_count for smart inventory host filter changes
@@ -488,7 +488,7 @@ class Inventory(CommonModelNameNotUnique, ResourceMixin, RelatedJobsMixin, OpaQu
         self._enforce_constructed_source()
 
     def delete(self, *args, **kwargs):
-        self._update_host_smart_inventory_memeberships()
+        self._update_host_smart_inventory_memberships()
         super(Inventory, self).delete(*args, **kwargs)
 
     '''
@@ -645,7 +645,7 @@ class Host(CommonModelNameNotUnique, RelatedJobsMixin):
             host_name = self.variables_dict['ansible_host']
         return host_name
 
-    def _update_host_smart_inventory_memeberships(self):
+    def _update_host_smart_inventory_memberships(self):
         if settings.AWX_REBUILD_SMART_MEMBERSHIP:
 
             def on_commit():
@@ -663,11 +663,11 @@ class Host(CommonModelNameNotUnique, RelatedJobsMixin):
         return self.name
 
     def save(self, *args, **kwargs):
-        self._update_host_smart_inventory_memeberships()
+        self._update_host_smart_inventory_memberships()
         super(Host, self).save(*args, **kwargs)
 
     def delete(self, *args, **kwargs):
-        self._update_host_smart_inventory_memeberships()
+        self._update_host_smart_inventory_memberships()
         super(Host, self).delete(*args, **kwargs)
 
     '''

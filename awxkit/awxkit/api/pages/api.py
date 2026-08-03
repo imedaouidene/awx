@@ -312,7 +312,7 @@ class ApiV2(base.Base):
                             # finish before it is needed.
                             pass
                 else:
-                    # If we are an existing project and our scm_tpye is not changing don't try and import the local_path setting
+                    # If we are an existing project and our scm_type is not changing don't try and import the local_path setting
                     if asset['natural_key']['type'] == 'project' and 'local_path' in post_data and _page['scm_type'] == post_data['scm_type']:
                         del post_data['local_path']
 

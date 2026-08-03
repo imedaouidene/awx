@@ -43,7 +43,7 @@ def getNextReleases():
         commit_data = response.json()
         pr_votes = {}
         suggested_release_type = None
-        prs_missing_relese_type = 0
+        prs_missing_release_type = 0
         versions['release_notes'][repo] = []
         for commit in commit_data['commits']:
             response = session.get('https://api.github.com/repos/ansible/{}/commits/{}/pulls'.format(repo, commit['sha']))
@@ -95,9 +95,9 @@ def getNextReleases():
                         pr_release = 'votes y (from old PR body)'
                         append_title = True
                     else:
-                        prs_missing_relese_type += 1
+                        prs_missing_release_type += 1
                 else:
-                    prs_missing_relese_type += 1
+                    prs_missing_release_type += 1
 
                 if append_title:
                     versions['release_notes'][repo].append("* {}".format(a_pr['title']))
@@ -106,11 +106,11 @@ def getNextReleases():
 
         print("https://github.com/ansible/{}/compare/{}...devel".format(repo, versions['current'][repo]))
         print("{} devel is {} commit(s) ahead of release {}".format(repo, commit_data['total_commits'], versions['current'][repo]))
-        if prs_missing_relese_type == 0:
+        if prs_missing_release_type == 0:
             print("\nAll commits voted, the release type suggestion is {}".format(suggested_release_type))
         else:
             total_prs = len(pr_votes)
-            voted_prs = total_prs - prs_missing_relese_type
+            voted_prs = total_prs - prs_missing_release_type
             print("From {} commits, {} of {} PRs voted".format(commit_data['total_commits'], voted_prs, total_prs))
             if suggested_release_type:
                 print("\nOf commits with release type, the suggestion is {}".format(suggested_release_type))

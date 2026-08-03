@@ -8,7 +8,7 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         """
-        This adds the --enable --disable functionalities to the command using mutally_exclusive to avoid situations in which users pass both flags
+        This adds the --enable --disable functionalities to the command using mutually_exclusive to avoid situations in which users pass both flags
         """
         group = parser.add_mutually_exclusive_group()
         group.add_argument('--enable', dest='enable', action='store_true', help='Pass --enable to enable local authentication')

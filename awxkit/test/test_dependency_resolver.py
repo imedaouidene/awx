@@ -260,7 +260,7 @@ def test_separate_async_optionals_three_exist():
 
 
 def test_separate_async_optionals_not_has_create():
-    """confirms that when a dependency isn't a HasCreate has_create.separate_aysnc_optionals doesn't
+    """confirms that when a dependency isn't a HasCreate has_create.separate_async_optionals doesn't
     unnecessarily move it from the initial creation group
     """
     order = has_create.creation_order(has_create.optional_dependency_graph(Seven, Six))

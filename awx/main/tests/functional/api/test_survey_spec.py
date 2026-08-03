@@ -41,7 +41,7 @@ def test_survey_spec_view_allowed(deploy_jobtemplate, get, admin_user):
 
 @pytest.mark.django_db
 @pytest.mark.survey
-def test_survey_spec_sucessful_creation(survey_spec_factory, job_template, post, admin_user):
+def test_survey_spec_successful_creation(survey_spec_factory, job_template, post, admin_user):
     survey_input_data = survey_spec_factory('new_question')
     post(url=reverse('api:job_template_survey_spec', kwargs={'pk': job_template.id}), data=survey_input_data, user=admin_user, expect=200)
     updated_jt = JobTemplate.objects.get(pk=job_template.pk)

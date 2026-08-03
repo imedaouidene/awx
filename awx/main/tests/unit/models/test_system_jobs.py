@@ -49,7 +49,7 @@ def test_unallowed_system_job_data():
     assert 'days' in accepted
 
 
-def test_reject_other_prommpts():
+def test_reject_other_prompts():
     sjt = SystemJobTemplate()
     accepted, ignored, errors = sjt._accept_or_ignore_job_kwargs(limit="")
     assert accepted == {}

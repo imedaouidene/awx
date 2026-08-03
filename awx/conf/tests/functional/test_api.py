@@ -74,7 +74,7 @@ def test_setting_singleton_detail_invalid_retrieve(api_request, dummy_setting, n
 
 
 @pytest.mark.django_db
-def test_setting_signleton_retrieve_hierachy(api_request, dummy_setting):
+def test_setting_singleton_retrieve_hierarchy(api_request, dummy_setting):
     with dummy_setting('FOO_BAR', field_class=fields.IntegerField, default=0, category='FooBar', category_slug='foobar'):
         response = api_request('get', reverse('api:setting_singleton_detail', kwargs={'category_slug': 'foobar'}))
         assert response.data['FOO_BAR'] == 0

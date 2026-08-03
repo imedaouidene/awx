@@ -476,7 +476,7 @@ class TestIsWorkflowDone:
             ),
         )
 
-    def test_is_workflow_done_no_unified_job_tempalte_end(self, workflow_dag_failed):
+    def test_is_workflow_done_no_unified_job_template_end(self, workflow_dag_failed):
         g, nodes = workflow_dag_failed
 
         nodes[2].unified_job_template = None
@@ -491,7 +491,7 @@ class TestIsWorkflowDone:
             ),
         )
 
-    def test_is_workflow_done_no_unified_job_tempalte_begin(self, workflow_dag_1):
+    def test_is_workflow_done_no_unified_job_template_begin(self, workflow_dag_1):
         g, nodes = workflow_dag_1
 
         nodes[0].unified_job_template = None
